@@ -1,6 +1,6 @@
 [credential]
         helper = /mnt/c/Program\\ Files/Git/mingw64/libexec/git-core/git-credential-wincred.exe
 [gpg]
-        program = /mnt/c/Program Files/Git/usr/bin/gpg.exe
+        program = /mnt/c/Program Files (x86)/GnuPG/bin/gpg.exe
 [commit]
         gpgsign = true
