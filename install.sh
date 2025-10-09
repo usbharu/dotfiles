@@ -10,7 +10,14 @@ install_package() {
   command echo "install packages"
   command sudo apt update
   command sudo apt upgrade -y
-  command sudo apt install unzip zsh -y
+  command sudo apt install -y unzip zsh apt-transport-https ca-certificates curl gnupg
+  command sudo mkdir -p -m 755 /etc/apt/keyrings
+  command curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+  command sudo chmod 644 /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+  command echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+  command sudo chmod 644 /etc/apt/sources.list.d/kubernetes.list
+  command sudo apt-get update
+  command sudo apt-get install -y kubectl
   command echo "success install packages"
 }
 
@@ -29,7 +36,7 @@ link_to_homedir() {
     command mkdir "$HOME/.dotbackup"
   fi
 
-  local dotdir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+  local dotdir="$(cd "$(dirname "${BASH_SOURCE:-$0}")" && pwd -P)"
 
   if [[ "$HOME" != "$dotdir" ]];then
     for f in $dotdir/.??*; do
