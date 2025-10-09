@@ -4,3 +4,5 @@
 
 !/install.sh
 !/.gitconfig_shared
+!/.zshrc
+!/.p10k.zsh
